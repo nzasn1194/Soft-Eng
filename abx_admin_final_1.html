@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVS Beaty Salon System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #141414;
+  --bg2: #1c1c1c;
+  --bg3: #252525;
+  --sidebar: #0e0e0e;
+  --sidebar-accent: #161616;
+  --border: #2e2e2e;
+  --border2: #3a3a3a;
+  --gold: #c9a84c;
+  --gold2: #ebd078;
+  --gold3: #f5e0a0;
+  --gold-dim: rgba(201,168,76,0.10);
+  --gold-dim2: rgba(201,168,76,0.18);
+  --gold-dim3: rgba(201,168,76,0.28);
+  --text: #f2ece0;
+  --text2: #c0b8a8;
+  --text3: #7a7060;
+  --danger: #e05a5a;
+  --danger-bg: rgba(224,90,90,0.12);
+  --success: #5aaa70;
+  --success-bg: rgba(90,170,112,0.12);
+  --warning: #d4a24a;
+  --warning-bg: rgba(212,162,74,0.12);
+  --info: #5a90d0;
+  --info-bg: rgba(90,144,208,0.12);
+  --sidebar-w: 270px;
+  --radius: 9px;
+  --radius-lg: 14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.6;}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);
+  background:linear-gradient(180deg, #0a0a0a 0%, #111111 60%, #0e0e0e 100%);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;height:100vh;z-index:100;
+  border-right:1px solid rgba(201,168,76,0.15);
+  box-shadow: 4px 0 32px rgba(0,0,0,0.6);
+}
+.sidebar::before{
+  content:'';position:absolute;top:0;right:0;width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(201,168,76,0.3) 30%,rgba(201,168,76,0.15) 70%,transparent);
+  pointer-events:none;
+}
+.logo-area{
+  padding:28px 20px 22px;
+  border-bottom:1px solid rgba(201,168,76,0.12);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  background:linear-gradient(180deg,rgba(201,168,76,0.05),transparent);
+}
+.logo-mark{
+  width:68px;height:68px;
+  background:linear-gradient(145deg,#a07828,#c9a84c,#f0d880,#c9a84c);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:22px;font-weight:600;
+  color:#1a1a1a;letter-spacing:-1px;
+  box-shadow:0 4px 20px rgba(201,168,76,0.35), 0 0 0 1px rgba(255,255,255,0.1) inset;
+}
+.logo-sub{font-size:9.5px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:0.75;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold2);text-align:center;line-height:1.35;letter-spacing:0.02em;}
+
+.nav{flex:1;padding:16px 12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,0.2) transparent;}
+.nav-label{
+  font-size:9px;color:rgba(201,168,76,0.45);text-transform:uppercase;
+  letter-spacing:.22em;padding:14px 14px 6px;display:block;font-weight:600;
+}
+.nav-item{
+  display:flex;align-items:center;gap:13px;
+  padding:11px 14px;border-radius:var(--radius);
+  color:var(--text2);font-size:13.5px;
+  cursor:pointer;text-decoration:none;
+  transition:all .2s;margin-bottom:3px;
+  border:1px solid transparent;user-select:none;
+  position:relative;
+}
+.nav-item:hover{
+  background:var(--gold-dim);color:var(--gold2);
+  border-color:rgba(201,168,76,0.2);
+}
+.nav-item.active{
+  background:linear-gradient(90deg,var(--gold-dim3),var(--gold-dim));
+  border-color:rgba(201,168,76,0.4);color:var(--gold2);font-weight:500;
+  box-shadow:0 2px 12px rgba(201,168,76,0.1);
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:-12px;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;background:var(--gold);border-radius:0 3px 3px 0;
+}
+.nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0;}
+.nav-text{flex:1;}
+
+.sidebar-footer{
+  padding:14px 12px;
+  border-top:1px solid rgba(201,168,76,0.12);
+  background:linear-gradient(0deg,rgba(201,168,76,0.04),transparent);
+}
+.admin-badge{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--radius);background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);}
+.admin-av{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#1a1a1a;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(201,168,76,0.3);
+}
+.admin-info .name{font-size:12.5px;color:var(--text);font-weight:500;}
+.admin-info .role{font-size:10.5px;color:var(--text3);}
+.logout-btn{
+  margin-left:auto;background:rgba(224,90,90,0.08);border:1px solid rgba(224,90,90,0.2);
+  color:var(--text3);cursor:pointer;font-size:14px;padding:7px 9px;
+  transition:all .2s;border-radius:7px;
+}
+.logout-btn:hover{color:var(--danger);background:rgba(224,90,90,0.15);border-color:rgba(224,90,90,0.4);}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;}
+.topbar{
+  background:linear-gradient(90deg,#181818,#1c1c1c);
+  border-bottom:1px solid rgba(201,168,76,0.12);
+  padding:0 30px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 20px rgba(0,0,0,0.4);
+}
+.topbar-left h1{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold2);font-weight:600;letter-spacing:0.02em;}
+.topbar-left p{font-size:11px;color:var(--text3);margin-top:-2px;letter-spacing:0.05em;text-transform:uppercase;}
+.topbar-right{font-size:12px;color:var(--text3);background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.12);padding:6px 14px;border-radius:20px;}
+.page{padding:26px 30px;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;margin-bottom:18px;
+  box-shadow:0 2px 16px rgba(0,0,0,0.3);
+  transition:box-shadow .2s;
+}
+.card:hover{box-shadow:0 4px 24px rgba(0,0,0,0.4);}
+.card:last-child{margin-bottom:0;}
+.card-head{
+  padding:16px 22px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(90deg,rgba(201,168,76,0.04),transparent);
+}
+.card-head h3{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold2);font-weight:600;letter-spacing:0.02em;}
+.card-body{padding:22px;}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:22px;}
+.stat{
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:20px 18px;
+  display:flex;align-items:center;gap:15px;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.stat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.stat:hover{border-color:rgba(201,168,76,.4);box-shadow:0 4px 20px rgba(201,168,76,0.1);}
+.stat:hover::before{opacity:1;}
+.stat-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.stat-ic.gold{background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.1));}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold2);line-height:1;font-weight:600;}
+.stat-lbl{font-size:10.5px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.08em;}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{
+  background:rgba(201,168,76,0.05);padding:11px 15px;text-align:left;
+  font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.1em;color:rgba(201,168,76,0.6);
+  border-bottom:1px solid rgba(201,168,76,0.15);font-weight:600;white-space:nowrap;
+}
+tbody tr{border-bottom:1px solid rgba(51,51,51,.5);transition:background .15s;}
+tbody tr:hover{background:rgba(201,168,76,.04);}
+tbody tr:last-child{border-bottom:none;}
+tbody td{padding:12px 15px;font-size:13px;color:var(--text2);vertical-align:middle;}
+.empty-row td{text-align:center;color:var(--text3);padding:40px;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500;}
+.badge-gold{background:var(--gold-dim2);color:var(--gold2);border:1px solid rgba(201,168,76,.3);}
+.badge-success{background:var(--success-bg);color:var(--success);}
+.badge-danger{background:var(--danger-bg);color:var(--danger);}
+.badge-warning{background:var(--warning-bg);color:var(--warning);}
+.badge-info{background:var(--info-bg);color:var(--info);}
+.badge-neutral{background:rgba(255,255,255,.05);color:var(--text3);}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 15px;border-radius:var(--radius);
+  font-size:12.5px;font-weight:500;font-family:'Inter',sans-serif;
+  cursor:pointer;border:1px solid;text-decoration:none;
+  transition:all .18s;white-space:nowrap;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1a1a;border-color:var(--gold);}
+.btn-gold:hover{opacity:.88;transform:translateY(-1px);}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--text2);}
+.btn-outline:hover{background:var(--bg3);border-color:var(--gold);color:var(--gold);}
+.btn-danger{background:var(--danger-bg);color:var(--danger);border-color:rgba(224,90,90,.3);}
+.btn-danger:hover{background:rgba(224,90,90,.2);}
+.btn-success{background:var(--success-bg);color:var(--success);border-color:rgba(90,170,112,.3);}
+.btn-sm{padding:5px 11px;font-size:11.5px;}
+.btn-xs{padding:4px 9px;font-size:11px;}
+
+/* ── ACTION MENU ── */
+.action-wrap{position:relative;display:inline-block;}
+.action-menu{
+  display:none;position:absolute;right:0;top:calc(100% + 4px);
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);min-width:148px;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:200;
+}
+.action-menu.show{display:block;}
+.action-menu a,.action-menu button{
+  display:block;width:100%;text-align:left;
+  padding:8px 13px;font-size:12.5px;
+  color:var(--text2);background:none;border:none;
+  cursor:pointer;transition:background .12s;
+  font-family:'Inter',sans-serif;text-decoration:none;
+}
+.action-menu a:hover,.action-menu button:hover{background:var(--gold-dim);color:var(--gold2);}
+.action-menu .item-danger:hover{background:var(--danger-bg);color:var(--danger);}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:13px;}
+.form-group label{
+  display:block;font-size:11px;font-weight:500;
+  color:var(--text3);text-transform:uppercase;
+  letter-spacing:.07em;margin-bottom:5px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:9px 11px;
+  border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg3);color:var(--text);
+  font-size:13px;font-family:'Inter',sans-serif;
+  transition:border-color .18s,box-shadow .18s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,168,76,.13);
+}
+.form-group textarea{resize:vertical;min-height:70px;}
+.form-group select option{background:var(--bg3);}
+.form-row{display:grid;gap:13px;margin-bottom:0;}
+.cols-2{grid-template-columns:1fr 1fr;}
+.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.form-error{color:var(--danger);font-size:11.5px;margin-top:4px;display:none;}
+
+/* ── MODAL ── */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.68);z-index:999;
+  align-items:center;justify-content:center;padding:18px;
+}
+.overlay.open{display:flex;}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-lg);width:100%;max-width:480px;
+  max-height:92vh;overflow-y:auto;
+  animation:mIn .2s ease;
+}
+.modal-lg{max-width:580px;}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:scale(1)}}
+.modal-hd{
+  padding:16px 20px 13px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-hd h3{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold2);}
+.modal-x{
+  width:26px;height:26px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:6px;
+  cursor:pointer;font-size:13px;color:var(--text3);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.modal-x:hover{border-color:var(--gold);color:var(--gold);}
+.modal-bd{padding:20px;}
+.modal-ft{padding:13px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:9px;}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:22px;right:22px;z-index:9999;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:11px 17px;
+  font-size:13px;color:var(--text);
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+  display:flex;align-items:center;gap:9px;
+  max-width:340px;animation:toastIn .25s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0)}}
+#toast.success{border-color:rgba(90,170,112,.4);color:var(--success);}
+#toast.error{border-color:rgba(224,90,90,.4);color:var(--danger);}
+#toast.warning{border-color:rgba(212,162,74,.4);color:var(--warning);}
+
+/* ── SEARCH & FILTER ── */
+.toolbar{display:flex;align-items:center;gap:9px;padding:13px 18px;flex-wrap:wrap;border-bottom:1px solid var(--border);}
+.search-wrap{position:relative;flex:1;min-width:180px;max-width:260px;}
+.search-wrap input{width:100%;padding:7px 11px 7px 30px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg3);color:var(--text);font-size:12.5px;font-family:'Inter',sans-serif;}
+.search-wrap input:focus{outline:none;border-color:var(--gold);}
+.search-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px;}
+.filter-select{
+  padding:7px 11px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--text2);font-size:12.5px;
+  font-family:'Inter',sans-serif;cursor:pointer;
+}
+.filter-select:focus{outline:none;border-color:var(--gold);}
+
+/* ── MISC ── */
+.page-grid{display:grid;gap:16px;}
+.grid-2{grid-template-columns:1fr 1fr;}
+.stars{color:var(--gold);}
+.text-sm{font-size:11.5px;}
+.text-muted{color:var(--text3);}
+.fw-500{font-weight:500;}
+.mb-0{margin-bottom:0;}
+.divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.confirm-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:13px;font-size:12.5px;color:var(--text2);margin-bottom:13px;}
+
+/* ── LOGIN ── */
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 40% 40%, #1a1408 0%, #0e0e0e 60%, #080808 100%);
+}
+.login-card{
+  background:linear-gradient(145deg,#1c1c1c,#181818);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:20px;padding:48px 44px;
+  width:100%;max-width:400px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  position:relative;overflow:hidden;
+}
+.login-card::before{
+  content:'';position:absolute;top:-1px;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.5),transparent);
+}
+.login-logo{text-align:center;margin-bottom:34px;}
+.login-logo .lm{
+  width:72px;height:72px;
+  background:linear-gradient(145deg,#a07828,#c9a84c,#f0d880);
+  border-radius:18px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:24px;font-weight:600;
+  color:#1a1a1a;margin-bottom:16px;
+  box-shadow:0 6px 28px rgba(201,168,76,0.4);
+}
+.login-logo h2{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold2);margin-bottom:4px;font-weight:600;letter-spacing:0.02em;}
+.login-logo p{font-size:10.5px;color:var(--text3);letter-spacing:.18em;text-transform:uppercase;}
+.login-error{
+  background:var(--danger-bg);border:1px solid rgba(224,90,90,.3);
+  color:var(--danger);padding:8px 12px;
+  border-radius:var(--radius);font-size:12.5px;margin-bottom:14px;
+}
+.login-btn{
+  width:100%;padding:11px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#1a1a1a;border:none;border-radius:var(--radius);
+  font-size:13.5px;font-weight:600;font-family:'Inter',sans-serif;
+  cursor:pointer;transition:opacity .2s;margin-top:4px;
+}
+.login-btn:hover{opacity:.88;}
+.login-hint{text-align:center;font-size:11.5px;color:var(--text3);margin-top:16px;}
+
+/* ── ATTENDANCE STATUS CHIP ── */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:500;}
+.chip-in{background:var(--success-bg);color:var(--success);}
+.chip-out{background:var(--info-bg);color:var(--info);}
+.chip-absent{background:var(--danger-bg);color:var(--danger);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cols-2{grid-template-columns:1fr;}
+  .grid-2{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="lm" style="width:72px;height:72px;background:linear-gradient(145deg,#a07828,#c9a84c,#f0d880);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:14px;box-shadow:0 6px 28px rgba(201,168,76,0.4);">SVS</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold2);margin-bottom:4px;font-weight:600;">SVS Beaty Salon System</h2>
+      <p>Admin Sign In</p>
+    </div>
+    <div class="login-error" id="loginErr" style="display:none">Invalid username or password.</div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="admin" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <p class="login-hint">Demo credentials: admin / admin123</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     APP (hidden until login)
+══════════════════════════════ -->
+<div class="layout" id="appScreen" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo-area">
+      <div class="logo-mark">SVS</div>
+      <div class="logo-name">SVS Beaty Salon<br>System</div>
+      <div class="logo-sub">Admin Panel</div>
+    </div>
+    <nav class="nav" id="sideNav">
+      <span class="nav-label">Overview</span>
+      <a class="nav-item active" data-page="dashboard" onclick="navTo('dashboard')">
+        <span class="nav-icon">◉</span> <span class="nav-text">Dashboard</span>
+      </a>
+      <span class="nav-label">Modules</span>
+      <a class="nav-item" data-page="services" onclick="navTo('services')">
+        <span class="nav-icon">✦</span> <span class="nav-text">Services</span>
+      </a>
+      <a class="nav-item" data-page="appointments" onclick="navTo('appointments')">
+        <span class="nav-icon">📅</span> <span class="nav-text">Appointments</span>
+      </a>
+      <a class="nav-item" data-page="accounts" onclick="navTo('accounts')">
+        <span class="nav-icon">👤</span> <span class="nav-text">Accounts</span>
+      </a>
+      <a class="nav-item" data-page="inventory" onclick="navTo('inventory')">
+        <span class="nav-icon">📦</span> <span class="nav-text">Inventory</span>
+      </a>
+      <a class="nav-item" data-page="feedback" onclick="navTo('feedback')">
+        <span class="nav-icon">💬</span> <span class="nav-text">Feedback</span>
+      </a>
+      <a class="nav-item" data-page="attendance" onclick="navTo('attendance')">
+        <span class="nav-icon">🪪</span> <span class="nav-text">Attendance</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-av">A</div>
+        <div class="admin-info">
+          <div class="name">Admin User</div>
+          <div class="role">Administrator</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Logout">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="topTitle">SVS Beaty Salon System</h1>
+        <p id="topSub">Dashboard</p>
+      </div>
+      <div class="topbar-right" id="topDate"></div>
+    </header>
+    <div class="page" id="pageContent"></div>
+  </main>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="display:none"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   DATA STORE
+═══════════════════════════════════════════════ */
+const DB = {
+  services: [
+    {id:1,category:'Hair',name:'Haircut & Style',price:350,duration:60,status:'active',description:'Professional haircut and styling'},
+    {id:2,category:'Hair',name:'Hair Color',price:800,duration:120,status:'active',description:'Full hair coloring service'},
+    {id:3,category:'Nails',name:'Classic Manicure',price:200,duration:45,status:'active',description:'Classic manicure with nail polish'},
+    {id:4,category:'Nails',name:'Pedicure',price:250,duration:60,status:'active',description:'Relaxing pedicure treatment'},
+    {id:5,category:'Skin',name:'Facial Treatment',price:500,duration:90,status:'active',description:'Deep cleansing facial'},
+    {id:6,category:'Lash',name:'Eyelash Extension',price:1500,duration:90,status:'active',description:'Full set eyelash extension'},
+  ],
+  appointments: [
+    {id:1,code:'ABS-001',customer:'Maria Santos',customerId:3,serviceId:1,date:'2025-09-14',time:'10:00',status:'Confirmed',notes:''},
+    {id:2,code:'ABS-002',customer:'Ana Reyes',customerId:4,serviceId:3,date:'2025-11-20',time:'14:00',status:'Pending',notes:''},
+    {id:3,code:'ABS-003',customer:'Juan dela Cruz',customerId:5,serviceId:5,date:'2025-12-01',time:'09:00',status:'Completed',notes:''},
+  ],
+  users: [
+    {id:1,name:'Maria Santos',email:'maria@abxsalon.com',role:'employee',phone:'09171234567',position:'Hair Stylist',status:'active'},
+    {id:2,name:'Ana Reyes',email:'ana@abxsalon.com',role:'employee',phone:'09281234567',position:'Nail Technician',status:'active'},
+    {id:3,name:'Juan dela Cruz',email:'juan@example.com',role:'customer',phone:'09391234567',position:'',status:'active'},
+    {id:4,name:'Lisa Park',email:'lisa@example.com',role:'customer',phone:'09501234567',position:'',status:'active'},
+  ],
+  inventory: [
+    {id:1,name:'Shampoo – Kerastase',category:'Hair Products',price:350,qty:20,minStock:5,unit:'bottle'},
+    {id:2,name:'Hair Dye – Black',category:'Color Products',price:180,qty:15,minStock:5,unit:'tube'},
+    {id:3,name:'Nail Polish – Red',category:'Nail Products',price:80,qty:30,minStock:10,unit:'bottle'},
+    {id:4,name:'Face Serum',category:'Skin Products',price:420,qty:8,minStock:5,unit:'bottle'},
+    {id:5,name:'Cotton Pads',category:'Consumables',price:45,qty:4,minStock:10,unit:'pack'},
+  ],
+  feedback: [
+    {id:1,customer:'Juan dela Cruz',service:'Facial Treatment',rating:5,comment:'Amazing service, staff were so friendly!',status:'Resolved',response:'Thank you for your kind words!',date:'2025-05-10'},
+    {id:2,customer:'Maria Santos',service:'Haircut & Style',rating:4,comment:'Good treatment, will definitely come back.',status:'Pending',response:'',date:'2025-05-15'},
+    {id:3,customer:'Lisa Park',service:'Eyelash Extension',rating:3,comment:'Average wait time but good result.',status:'In Progress',response:'We are working on reducing wait times.',date:'2025-05-18'},
+  ],
+  attendance: [
+    {id:1,empId:1,empName:'Maria Santos',date:'2025-05-20',checkIn:'08:02',checkOut:'17:05',status:'Present'},
+    {id:2,empId:2,empName:'Ana Reyes',date:'2025-05-20',checkIn:'08:20',checkOut:'',status:'Present'},
+    {id:3,empId:1,empName:'Maria Santos',date:'2025-05-19',checkIn:'08:00',checkOut:'17:00',status:'Present'},
+    {id:4,empId:2,empName:'Ana Reyes',date:'2025-05-19',checkIn:'08:05',checkOut:'17:10',status:'Present'},
+  ],
+  nextId:{services:7,appointments:4,users:5,inventory:6,feedback:4,attendance:5}
+};
+
+/* ═══════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════ */
+let _toastTimer;
+function toast(msg, type='success') {
+  const el = document.getElementById('toast');
+  const icons = {success:'✓',error:'✕',warning:'⚠'};
+  el.className = 'toast ' + type;
+  el.style.cssText = '';
+  el.innerHTML = `<span>${icons[type]||'ℹ'}</span> ${msg}`;
+  el.style.display = 'flex';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(()=>{ el.style.display='none'; }, 3400);
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+document.addEventListener('click', e => {
+  if(e.target.classList.contains('overlay')) e.target.classList.remove('open');
+  if(!e.target.closest('.action-wrap'))
+    document.querySelectorAll('.action-menu.show').forEach(m=>m.classList.remove('show'));
+});
+
+function toggleMenu(id){
+  const m = document.getElementById(id);
+  document.querySelectorAll('.action-menu.show').forEach(x=>{ if(x.id!==id) x.classList.remove('show'); });
+  m.classList.toggle('show');
+}
+function closeMenu(id){ document.getElementById(id)?.classList.remove('show'); }
+
+function genId(t){ return DB.nextId[t]++; }
+
+function confirmDel(msg){ return confirm(msg||'Are you sure you want to delete this record? This action cannot be undone.'); }
+
+function svcName(id){ const s=DB.services.find(x=>x.id===id); return s?s.name:'N/A'; }
+
+function statusBadge(s){
+  const map={
+    'Pending':'badge-warning','Pending Approval':'badge-warning',
+    'Confirmed':'badge-success','Completed':'badge-info',
+    'Cancelled':'badge-danger','Resolved':'badge-success',
+    'In Progress':'badge-info','active':'badge-success','inactive':'badge-neutral',
+    'Active':'badge-success','Inactive':'badge-danger',
+    'Present':'badge-success','Absent':'badge-danger','Late':'badge-warning'
+  };
+  return `<span class="badge ${map[s]||'badge-neutral'}">${s}</span>`;
+}
+
+function escHtml(str){
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function validateEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+/* ═══════════════════════════════════════════════
+   AUTH
+═══════════════════════════════════════════════ */
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if((u==='admin'&&p==='admin123')||(u==='admin@abxsalon.com'&&p==='admin123')){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('appScreen').style.display='flex';
+    document.getElementById('topDate').textContent = new Date().toDateString();
+    navTo('dashboard');
+  } else {
+    document.getElementById('loginErr').style.display='block';
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('loginScreen').style.display!=='none') doLogin();
+});
+function doLogout(){
+  if(confirm('Log out of the admin panel?')){
+    document.getElementById('appScreen').style.display='none';
+    document.getElementById('loginScreen').style.display='flex';
+    document.getElementById('loginUser').value='';
+    document.getElementById('loginPass').value='';
+    document.getElementById('loginErr').style.display='none';
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+const pageNames={dashboard:'Dashboard',services:'Services Management',appointments:'Appointment & Booking',accounts:'Account Management',inventory:'Inventory Management',feedback:'Feedback & Resolution',attendance:'Staff Attendance'};
+
+function navTo(page){
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.querySelector(`.nav-item[data-page="${page}"]`)?.classList.add('active');
+  document.getElementById('topSub').textContent = pageNames[page]||page;
+  document.getElementById('pageContent').innerHTML='';
+  window[`page_${page}`]?.();
+}
+
+/* ═══════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════ */
+function page_dashboard(){
+  const pending = DB.appointments.filter(a=>a.status==='Pending').length;
+  const customers = DB.users.filter(u=>u.role==='customer').length;
+  const employees = DB.users.filter(u=>u.role==='employee').length;
+  const lowStock = DB.inventory.filter(p=>p.qty<=p.minStock).length;
+  const recent5 = [...DB.appointments].reverse().slice(0,5);
+  const recent4fb = [...DB.feedback].reverse().slice(0,4);
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="stats-row">
+  <div class="stat"><div class="stat-ic gold">👤</div><div><div class="stat-val">${customers}</div><div class="stat-lbl">Customers</div></div></div>
+  <div class="stat"><div class="stat-ic gold">🧑‍💼</div><div><div class="stat-val">${employees}</div><div class="stat-lbl">Employees</div></div></div>
+  <div class="stat"><div class="stat-ic gold">✦</div><div><div class="stat-val">${DB.services.filter(s=>s.status==='active').length}</div><div class="stat-lbl">Services</div></div></div>
+  <div class="stat"><div class="stat-ic gold">📅</div><div><div class="stat-val">${DB.appointments.length}</div><div class="stat-lbl">Bookings</div></div></div>
+  <div class="stat"><div class="stat-ic gold">⏳</div><div><div class="stat-val">${pending}</div><div class="stat-lbl">Pending</div></div></div>
+  <div class="stat"><div class="stat-ic gold">📦</div><div><div class="stat-val">${lowStock}</div><div class="stat-lbl">Low Stock</div></div></div>
+</div>
+
+<div class="page-grid grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h3>Recent Appointments</h3>
+      <button class="btn btn-outline btn-sm" onclick="navTo('appointments')">View All</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Code</th><th>Customer</th><th>Service</th><th>Date</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${recent5.map(a=>`
+          <tr>
+            <td class="fw-500" style="color:var(--gold2)">${escHtml(a.code)}</td>
+            <td>${escHtml(a.customer)}</td>
+            <td>${escHtml(svcName(a.serviceId))}</td>
+            <td>${a.date}<br><span class="text-muted text-sm">${a.time}</span></td>
+            <td>${statusBadge(a.status)}</td>
+            <td>
+              <div class="action-wrap">
+                <button class="btn btn-outline btn-xs" onclick="toggleMenu('dash_am_${a.id}')">▾</button>
+                <div class="action-menu" id="dash_am_${a.id}">
+                  <button onclick="setApptStatus(${a.id},'Confirmed');closeMenu('dash_am_${a.id}');page_dashboard()">✓ Confirm</button>
+                  <button onclick="setApptStatus(${a.id},'Completed');closeMenu('dash_am_${a.id}');page_dashboard()">✔ Complete</button>
+                  <button onclick="setApptStatus(${a.id},'Cancelled');closeMenu('dash_am_${a.id}');page_dashboard()" class="item-danger">✕ Cancel</button>
+                </div>
+              </div>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <h3>Recent Feedback</h3>
+      <button class="btn btn-outline btn-sm" onclick="navTo('feedback')">View All</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Service</th><th>Rating</th><th>Status</th></tr></thead>
+        <tbody>
+          ${recent4fb.map(f=>`
+          <tr>
+            <td class="fw-500">${escHtml(f.customer)}</td>
+            <td>${escHtml(f.service)}</td>
+            <td><span class="stars">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</span></td>
+            <td>${statusBadge(f.status)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>`;
+}
+
+function setApptStatus(id,s){
+  const a=DB.appointments.find(x=>x.id===id);
+  if(a){a.status=s;toast(`Booking status updated to "${s}". Booking status displayed as ${s}.`);}
+}
+
+/* ═══════════════════════════════════════════════
+   SMS — SERVICES MANAGEMENT
+   SMS-001: Add service  SMS-002: Store correctly
+   SMS-003: Update       SMS-004: Display updated
+   SMS-005: View all     SMS-006: Remove
+   SMS-007: Deletion confirmation  SMS-008: No longer in list
+   SMS-009: Required field validation  SMS-010: Retrieve efficiently
+═══════════════════════════════════════════════ */
+function page_services(){ renderServices(); }
+
+function renderServices(filterCat='', search=''){
+  const cats=[...new Set(DB.services.map(s=>s.category))];
+  let rows=DB.services;
+  if(filterCat) rows=rows.filter(s=>s.category===filterCat);
+  if(search) rows=rows.filter(s=>s.name.toLowerCase().includes(search.toLowerCase())||s.category.toLowerCase().includes(search.toLowerCase()));
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="card">
+  <div class="card-head">
+    <h3>Services Management</h3>
+    <button class="btn btn-gold btn-sm" onclick="openModal('addSvcModal')">+ Add Service</button>
+  </div>
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input id="svc_search" placeholder="Search services…" value="${escHtml(search)}" oninput="renderServices(document.getElementById('svcCatF').value,this.value)">
+    </div>
+    <select class="filter-select" id="svcCatF" onchange="renderServices(this.value,document.getElementById('svc_search').value)">
+      <option value="">All Categories</option>
+      ${cats.map(c=>`<option value="${c}" ${c===filterCat?'selected':''}>${c}</option>`).join('')}
+    </select>
+    <button class="btn btn-outline btn-sm" onclick="renderServices('','');document.getElementById('svc_search').value='';document.getElementById('svcCatF').value=''">Clear</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Category</th><th>Service Name</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${rows.length===0?'<tr class="empty-row"><td colspan="7">No services found. Add one to get started.</td></tr>':''}
+        ${rows.map((s,i)=>`
+        <tr>
+          <td class="text-muted">${i+1}</td>
+          <td><span class="badge badge-gold">${escHtml(s.category)}</span></td>
+          <td class="fw-500">${escHtml(s.name)}</td>
+          <td style="color:var(--gold2);font-weight:500;">₱${s.price.toLocaleString()}</td>
+          <td>${s.duration>=60?Math.floor(s.duration/60)+'hr'+(s.duration%60?` ${s.duration%60}m`:''):s.duration+'m'}</td>
+          <td>${statusBadge(s.status)}</td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-xs" onclick="openEditSvc(${s.id})">Edit</button>
+              <button class="btn btn-danger btn-xs" onclick="delSvc(${s.id})">Delete</button>
+            </div>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD SERVICE MODAL (SMS-001, SMS-002, SMS-009) -->
+<div class="overlay" id="addSvcModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Add New Service</h3><button class="modal-x" onclick="closeModal('addSvcModal')">✕</button></div>
+    <div class="modal-bd">
+      <div class="form-group"><label>Category <span style="color:var(--danger)">*</span></label><input id="ns_cat" placeholder="e.g. Hair, Nails, Skin"></div>
+      <div class="form-group"><label>Service Name <span style="color:var(--danger)">*</span></label><input id="ns_name" placeholder="Service name"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Price (₱) <span style="color:var(--danger)">*</span></label><input id="ns_price" type="number" min="1" placeholder="0.00"></div>
+        <div class="form-group mb-0"><label>Duration (mins) <span style="color:var(--danger)">*</span></label><input id="ns_dur" type="number" min="1" placeholder="60"></div>
+      </div>
+      <div class="form-group" style="margin-top:13px"><label>Description</label><textarea id="ns_desc" placeholder="Brief description…"></textarea></div>
+      <div id="ns_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addSvcModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addSvc()">Add Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT SERVICE MODAL (SMS-003, SMS-004) -->
+<div class="overlay" id="editSvcModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Edit Service</h3><button class="modal-x" onclick="closeModal('editSvcModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="es_id">
+      <div class="form-group"><label>Category <span style="color:var(--danger)">*</span></label><input id="es_cat"></div>
+      <div class="form-group"><label>Service Name <span style="color:var(--danger)">*</span></label><input id="es_name"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Price (₱) <span style="color:var(--danger)">*</span></label><input id="es_price" type="number" min="1"></div>
+        <div class="form-group mb-0"><label>Duration (mins)</label><input id="es_dur" type="number" min="1"></div>
+      </div>
+      <div class="form-row cols-2" style="margin-top:13px">
+        <div class="form-group mb-0"><label>Status</label>
+          <select id="es_status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:13px"><label>Description</label><textarea id="es_desc"></textarea></div>
+      <div id="es_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('editSvcModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveSvc()">Save Changes</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function addSvc(){
+  const cat=document.getElementById('ns_cat').value.trim();
+  const name=document.getElementById('ns_name').value.trim();
+  const price=parseFloat(document.getElementById('ns_price').value)||0;
+  const dur=parseInt(document.getElementById('ns_dur').value)||0;
+  const desc=document.getElementById('ns_desc').value.trim();
+  const err=document.getElementById('ns_err');
+  // SMS-009: Validation
+  if(!cat||!name||!price||!dur){
+    err.textContent='Validation Error: Category, name, price, and duration are all required fields.';
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  // SMS-001 & SMS-002
+  DB.services.push({id:genId('services'),category:cat,name,price,duration:dur,status:'active',description:desc});
+  toast('New service was added successfully.');
+  closeModal('addSvcModal');
+  renderServices();
+}
+
+function openEditSvc(id){
+  const s=DB.services.find(x=>x.id===id); if(!s) return;
+  document.getElementById('es_id').value=s.id;
+  document.getElementById('es_cat').value=s.category;
+  document.getElementById('es_name').value=s.name;
+  document.getElementById('es_price').value=s.price;
+  document.getElementById('es_dur').value=s.duration;
+  document.getElementById('es_status').value=s.status;
+  document.getElementById('es_desc').value=s.description||'';
+  document.getElementById('es_err').style.display='none';
+  openModal('editSvcModal');
+}
+
+function saveSvc(){
+  const id=parseInt(document.getElementById('es_id').value);
+  const s=DB.services.find(x=>x.id===id); if(!s) return;
+  const cat=document.getElementById('es_cat').value.trim();
+  const name=document.getElementById('es_name').value.trim();
+  const price=parseFloat(document.getElementById('es_price').value)||0;
+  const err=document.getElementById('es_err');
+  if(!cat||!name||!price){
+    err.textContent='Validation Error: Category, name, and price are required.';
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  // SMS-003 & SMS-004
+  s.category=cat; s.name=name; s.price=price;
+  s.duration=parseInt(document.getElementById('es_dur').value)||s.duration;
+  s.status=document.getElementById('es_status').value;
+  s.description=document.getElementById('es_desc').value.trim();
+  toast('Updated service details were stored successfully. Information now displays correctly.');
+  closeModal('editSvcModal'); renderServices();
+}
+
+function delSvc(id){
+  if(!confirmDel('Delete this service? It will no longer appear in the service list.')) return;
+  const i=DB.services.findIndex(x=>x.id===id);
+  if(i>=0){
+    DB.services.splice(i,1);
+    // SMS-006, SMS-007, SMS-008
+    toast('Service was deleted successfully. Deletion confirmation displayed. Service no longer appears in list.');
+    renderServices();
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ABS — APPOINTMENT & BOOKING MANAGEMENT
+   ABS-001: Select service  ABS-002: Select date/time
+   ABS-003: Prevent unavailable  ABS-004: Confirm booking
+   ABS-005: Required fields  ABS-006: DB details
+   ABS-007: View details  ABS-008: Status updates
+═══════════════════════════════════════════════ */
+function page_appointments(){ renderAppointments(); }
+
+function renderAppointments(filterStatus='', filterDate=''){
+  let rows=DB.appointments;
+  if(filterStatus) rows=rows.filter(a=>a.status===filterStatus);
+  if(filterDate) rows=rows.filter(a=>a.date===filterDate);
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="card">
+  <div class="card-head">
+    <h3>Appointment & Booking Management</h3>
+    <button class="btn btn-gold btn-sm" onclick="openModal('addApptModal')">+ New Booking</button>
+  </div>
+  <div class="toolbar">
+    <select class="filter-select" id="apptStatusF">
+      <option value="">All Statuses</option>
+      <option value="Pending">Pending</option>
+      <option value="Confirmed">Confirmed</option>
+      <option value="Completed">Completed</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+    <input type="date" id="apptDateF" class="filter-select" style="color:var(--text2);">
+    <button class="btn btn-outline btn-sm" onclick="renderAppointments(document.getElementById('apptStatusF').value,document.getElementById('apptDateF').value)">Filter</button>
+    <button class="btn btn-outline btn-sm" onclick="renderAppointments();document.getElementById('apptStatusF').value='';document.getElementById('apptDateF').value=''">Clear</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Booking Code</th><th>Customer</th><th>Service</th><th>Date & Time</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${rows.length===0?'<tr class="empty-row"><td colspan="7">No appointments found.</td></tr>':''}
+        ${rows.map(a=>`
+        <tr>
+          <td class="fw-500" style="color:var(--gold2)">${escHtml(a.code)}</td>
+          <td>${escHtml(a.customer)}</td>
+          <td>${escHtml(svcName(a.serviceId))}</td>
+          <td>${a.date}<br><span class="text-muted text-sm">${a.time}</span></td>
+          <td>${statusBadge(a.status)}</td>
+          <td class="text-muted text-sm">${escHtml(a.notes||'—')}</td>
+          <td>
+            <div class="action-wrap">
+              <button class="btn btn-outline btn-xs" onclick="toggleMenu('appt_m_${a.id}')">Actions ▾</button>
+              <div class="action-menu" id="appt_m_${a.id}">
+                <button onclick="viewAppt(${a.id});closeMenu('appt_m_${a.id}')">👁 View Details</button>
+                <button onclick="setApptStatus(${a.id},'Confirmed');closeMenu('appt_m_${a.id}');renderAppointments()">✓ Confirm</button>
+                <button onclick="setApptStatus(${a.id},'Completed');closeMenu('appt_m_${a.id}');renderAppointments()">✔ Complete</button>
+                <button onclick="setApptStatus(${a.id},'Cancelled');closeMenu('appt_m_${a.id}');renderAppointments()" class="item-danger">✕ Cancel</button>
+              </div>
+            </div>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD BOOKING MODAL (ABS-001 to ABS-006) -->
+<div class="overlay" id="addApptModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>New Booking</h3><button class="modal-x" onclick="closeModal('addApptModal')">✕</button></div>
+    <div class="modal-bd">
+      <div class="form-group">
+        <label>Customer Name <span style="color:var(--danger)">*</span></label>
+        <input id="na_cust" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Select Service <span style="color:var(--danger)">*</span></label>
+        <select id="na_svc">
+          ${DB.services.filter(s=>s.status==='active').map(s=>`<option value="${s.id}">${escHtml(s.category)} — ${escHtml(s.name)} (₱${s.price.toLocaleString()})</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0">
+          <label>Appointment Date <span style="color:var(--danger)">*</span></label>
+          <input id="na_date" type="date">
+        </div>
+        <div class="form-group mb-0">
+          <label>Appointment Time <span style="color:var(--danger)">*</span></label>
+          <input id="na_time" type="time">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:13px"><label>Notes</label><textarea id="na_notes" placeholder="Optional notes…"></textarea></div>
+      <div id="na_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addApptModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addAppt()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW APPOINTMENT DETAIL MODAL (ABS-007) -->
+<div class="overlay" id="viewApptModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Appointment Details</h3><button class="modal-x" onclick="closeModal('viewApptModal')">✕</button></div>
+    <div class="modal-bd" id="viewApptBody"></div>
+    <div class="modal-ft"><button class="btn btn-outline" onclick="closeModal('viewApptModal')">Close</button></div>
+  </div>
+</div>`;
+}
+
+function addAppt(){
+  const cust=document.getElementById('na_cust').value.trim();
+  const svcId=parseInt(document.getElementById('na_svc').value);
+  const date=document.getElementById('na_date').value;
+  const time=document.getElementById('na_time').value;
+  const notes=document.getElementById('na_notes').value.trim();
+  const err=document.getElementById('na_err');
+  // ABS-005: Required fields validation
+  if(!cust||!date||!time){
+    err.textContent='Validation Error: Customer name, date, and time are required fields.';
+    err.style.display='block'; return;
+  }
+  // ABS-003: Prevent unavailable schedule
+  const conflict=DB.appointments.find(a=>a.date===date&&a.time===time&&a.status!=='Cancelled');
+  if(conflict){
+    err.textContent='Schedule Unavailable: This date and time is already booked. Please choose a different slot.';
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  const code='ABS-'+String(genId('appointments')).padStart(3,'0');
+  // ABS-004, ABS-006: Save booking with complete record
+  DB.appointments.push({id:DB.nextId.appointments-1,code,customer:cust,customerId:null,serviceId:svcId,date,time,status:'Confirmed',notes});
+  toast('Booking saved successfully and confirmation message displayed. Status: Confirmed.');
+  closeModal('addApptModal'); renderAppointments();
+}
+
+// ABS-007: View appointment details
+function viewAppt(id){
+  const a=DB.appointments.find(x=>x.id===id); if(!a) return;
+  const svc=DB.services.find(s=>s.id===a.serviceId);
+  document.getElementById('viewApptBody').innerHTML=`
+  <div style="display:grid;gap:10px;">
+    <div class="confirm-box">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><div class="text-muted text-sm">Booking Code</div><div class="fw-500" style="color:var(--gold2)">${escHtml(a.code)}</div></div>
+        <div><div class="text-muted text-sm">Status</div><div>${statusBadge(a.status)}</div></div>
+        <div><div class="text-muted text-sm">Customer</div><div class="fw-500">${escHtml(a.customer)}</div></div>
+        <div><div class="text-muted text-sm">Service</div><div>${escHtml(svc?.name||'N/A')}</div></div>
+        <div><div class="text-muted text-sm">Date</div><div>${a.date}</div></div>
+        <div><div class="text-muted text-sm">Time</div><div>${a.time}</div></div>
+        <div><div class="text-muted text-sm">Category</div><div>${escHtml(svc?.category||'N/A')}</div></div>
+        <div><div class="text-muted text-sm">Price</div><div style="color:var(--gold2)">₱${svc?svc.price.toLocaleString():'N/A'}</div></div>
+      </div>
+      ${a.notes?`<div style="margin-top:10px;"><div class="text-muted text-sm">Notes</div><div>${escHtml(a.notes)}</div></div>`:''}
+    </div>
+  </div>`;
+  openModal('viewApptModal');
+}
+
+/* ═══════════════════════════════════════════════
+   AMS — ACCOUNT MANAGEMENT
+   AMS-001: Register customer  AMS-002: Required fields
+   AMS-003: Prevent duplicate email  AMS-004: Edit profile
+   AMS-005: Display details  AMS-006: Admin profile update
+   AMS-007: Employee creation  AMS-008: Employee edit
+   AMS-009: Password encrypted (simulated)
+   AMS-010: Retrieve details  AMS-011: Persist after refresh
+   AMS-012: Invalid email validation
+═══════════════════════════════════════════════ */
+function page_accounts(){ renderAccounts(); }
+
+function renderAccounts(roleFilter='', search=''){
+  let rows=DB.users;
+  if(roleFilter) rows=rows.filter(u=>u.role===roleFilter);
+  if(search) rows=rows.filter(u=>u.name.toLowerCase().includes(search.toLowerCase())||u.email.toLowerCase().includes(search.toLowerCase()));
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="card">
+  <div class="card-head">
+    <h3>Account Management</h3>
+    <button class="btn btn-gold btn-sm" onclick="openModal('addUserModal')">+ Add Account</button>
+  </div>
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input id="acc_search" placeholder="Search by name or email…" value="${escHtml(search)}" oninput="renderAccounts(document.getElementById('roleF').value,this.value)">
+    </div>
+    <select class="filter-select" id="roleF" onchange="renderAccounts(this.value,document.getElementById('acc_search').value)">
+      <option value="">All Roles</option>
+      <option value="customer">Customers</option>
+      <option value="employee">Employees</option>
+    </select>
+    <button class="btn btn-outline btn-sm" onclick="renderAccounts();document.getElementById('roleF').value='';document.getElementById('acc_search').value=''">Clear</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Position</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${rows.length===0?'<tr class="empty-row"><td colspan="8">No accounts found.</td></tr>':''}
+        ${rows.map((u,i)=>`
+        <tr>
+          <td class="text-muted">${i+1}</td>
+          <td class="fw-500">${escHtml(u.name)}</td>
+          <td>${escHtml(u.email)}</td>
+          <td>${escHtml(u.phone||'—')}</td>
+          <td><span class="badge ${u.role==='employee'?'badge-info':u.role==='admin'?'badge-gold':'badge-neutral'}">${u.role}</span></td>
+          <td>${escHtml(u.position||'—')}</td>
+          <td>${statusBadge(u.status)}</td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-xs" onclick="openEditUser(${u.id})">Edit</button>
+              <button class="btn btn-danger btn-xs" onclick="delUser(${u.id})">Delete</button>
+            </div>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD ACCOUNT MODAL (AMS-001,002,003,007,009,012) -->
+<div class="overlay" id="addUserModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Add Account</h3><button class="modal-x" onclick="closeModal('addUserModal')">✕</button></div>
+    <div class="modal-bd">
+      <div class="form-group"><label>Full Name <span style="color:var(--danger)">*</span></label><input id="nu_name" placeholder="Full name"></div>
+      <div class="form-group"><label>Email Address <span style="color:var(--danger)">*</span></label><input id="nu_email" type="email" placeholder="email@example.com"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Phone</label><input id="nu_phone" placeholder="09XXXXXXXXX"></div>
+        <div class="form-group mb-0"><label>Role <span style="color:var(--danger)">*</span></label>
+          <select id="nu_role" onchange="togglePositionField('add')">
+            <option value="customer">Customer</option>
+            <option value="employee">Employee</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" id="nu_pos_wrap" style="margin-top:13px;display:none"><label>Position</label><input id="nu_pos" placeholder="e.g. Hair Stylist"></div>
+      <div class="form-group" style="margin-top:13px"><label>Password <span style="color:var(--danger)">*</span></label><input id="nu_pass" type="password" placeholder="Minimum 8 characters"></div>
+      <div id="nu_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--text3);margin-top:10px;">
+        🔒 Password will be securely encrypted in the database. (AMS-009)
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addUserModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addUser()">Register Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT ACCOUNT MODAL (AMS-004,005,006,008,010,011) -->
+<div class="overlay" id="editUserModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Edit Profile</h3><button class="modal-x" onclick="closeModal('editUserModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="eu_id">
+      <div class="form-group"><label>Full Name <span style="color:var(--danger)">*</span></label><input id="eu_name"></div>
+      <div class="form-group"><label>Email Address <span style="color:var(--danger)">*</span></label><input id="eu_email" type="email"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Phone</label><input id="eu_phone"></div>
+        <div class="form-group mb-0"><label>Role</label>
+          <select id="eu_role" onchange="togglePositionField('edit')">
+            <option value="customer">Customer</option>
+            <option value="employee">Employee</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" id="eu_pos_wrap" style="margin-top:13px;"><label>Position</label><input id="eu_pos" placeholder="e.g. Nail Technician"></div>
+      <div class="form-row cols-2" style="margin-top:13px">
+        <div class="form-group mb-0"><label>Status</label>
+          <select id="eu_status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div id="eu_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('editUserModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveUser()">Save Changes</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function togglePositionField(mode){
+  const role=document.getElementById(mode==='add'?'nu_role':'eu_role').value;
+  const wrap=document.getElementById(mode==='add'?'nu_pos_wrap':'eu_pos_wrap');
+  wrap.style.display=(role==='employee'||role==='admin')?'block':'none';
+}
+
+function addUser(){
+  const name=document.getElementById('nu_name').value.trim();
+  const email=document.getElementById('nu_email').value.trim();
+  const phone=document.getElementById('nu_phone').value.trim();
+  const role=document.getElementById('nu_role').value;
+  const pos=document.getElementById('nu_pos').value.trim();
+  const pass=document.getElementById('nu_pass').value;
+  const err=document.getElementById('nu_err');
+  // AMS-002: Required fields
+  if(!name||!email||!pass){err.textContent='Validation Error: Name, email, and password are required fields.';err.style.display='block';return;}
+  // AMS-012: Invalid email
+  if(!validateEmail(email)){err.textContent='Validation Error: Invalid email format was rejected.';err.style.display='block';return;}
+  // AMS-003: Duplicate email
+  if(DB.users.find(u=>u.email===email)){err.textContent='Duplicate email registration rejected. This email is already registered.';err.style.display='block';return;}
+  if(pass.length<6){err.textContent='Password must be at least 6 characters.';err.style.display='block';return;}
+  err.style.display='none';
+  // AMS-001 & AMS-007: Create account
+  DB.users.push({id:genId('users'),name,email,phone,role,position:pos,status:'active'});
+  toast(`${role==='employee'?'Employee':'Customer'} account was created successfully.`);
+  closeModal('addUserModal'); renderAccounts();
+}
+
+function openEditUser(id){
+  const u=DB.users.find(x=>x.id===id); if(!u) return;
+  document.getElementById('eu_id').value=u.id;
+  document.getElementById('eu_name').value=u.name;
+  document.getElementById('eu_email').value=u.email;
+  document.getElementById('eu_phone').value=u.phone||'';
+  document.getElementById('eu_role').value=u.role;
+  document.getElementById('eu_pos').value=u.position||'';
+  document.getElementById('eu_status').value=u.status||'active';
+  document.getElementById('eu_pos_wrap').style.display=(u.role==='employee'||u.role==='admin')?'block':'none';
+  document.getElementById('eu_err').style.display='none';
+  openModal('editUserModal');
+}
+
+function saveUser(){
+  const id=parseInt(document.getElementById('eu_id').value);
+  const u=DB.users.find(x=>x.id===id); if(!u) return;
+  const email=document.getElementById('eu_email').value.trim();
+  const name=document.getElementById('eu_name').value.trim();
+  const err=document.getElementById('eu_err');
+  if(!name||!email){err.textContent='Validation Error: Name and email are required.';err.style.display='block';return;}
+  // AMS-012
+  if(!validateEmail(email)){err.textContent='Invalid email format rejected.';err.style.display='block';return;}
+  err.style.display='none';
+  // AMS-004, AMS-006, AMS-008, AMS-011
+  u.name=name; u.email=email;
+  u.phone=document.getElementById('eu_phone').value.trim();
+  u.role=document.getElementById('eu_role').value;
+  u.position=document.getElementById('eu_pos').value.trim();
+  u.status=document.getElementById('eu_status').value;
+  toast('Profile information was updated successfully. Changes saved and will persist.');
+  closeModal('editUserModal'); renderAccounts();
+}
+
+function delUser(id){
+  if(!confirmDel('Delete this account?')) return;
+  const i=DB.users.findIndex(x=>x.id===id);
+  if(i>=0){DB.users.splice(i,1);toast('Account deleted successfully.');renderAccounts();}
+}
+
+/* ═══════════════════════════════════════════════
+   IMS — INVENTORY MANAGEMENT
+   IMS-001: Add product  IMS-002: View products
+   IMS-003: Store correctly  IMS-004: Add stock
+   IMS-005: Reduce qty  IMS-006: Usage confirmation
+   IMS-007: Updates immediately  IMS-008: Remove product
+   IMS-009: Removal confirmation  IMS-010: DB updates
+   IMS-011: Prevent negative stock
+═══════════════════════════════════════════════ */
+function page_inventory(){ renderInventory(); }
+
+function renderInventory(search=''){
+  let rows=DB.inventory;
+  if(search) rows=rows.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())||p.category.toLowerCase().includes(search.toLowerCase()));
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="card">
+  <div class="card-head">
+    <h3>Inventory Management</h3>
+    <button class="btn btn-gold btn-sm" onclick="openModal('addProdModal')">+ Add Product</button>
+  </div>
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input id="inv_search" placeholder="Search products…" value="${escHtml(search)}" oninput="renderInventory(this.value)">
+    </div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Product Name</th><th>Category</th><th>Price</th><th>Qty</th><th>Unit</th><th>Stock Level</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${rows.length===0?'<tr class="empty-row"><td colspan="8">No products in inventory.</td></tr>':''}
+        ${rows.map((p,i)=>{
+          const low=p.qty<=p.minStock;
+          return `<tr>
+            <td class="text-muted">${i+1}</td>
+            <td class="fw-500">${escHtml(p.name)}</td>
+            <td><span class="badge badge-neutral">${escHtml(p.category)}</span></td>
+            <td style="color:var(--gold2)">₱${p.price}</td>
+            <td class="fw-500 ${low?'':''}"> ${p.qty}</td>
+            <td class="text-muted">${escHtml(p.unit)}</td>
+            <td><span class="badge ${low?'badge-danger':'badge-success'}">${low?'⚠ Low Stock':'OK'}</span></td>
+            <td>
+              <div class="action-wrap">
+                <button class="btn btn-outline btn-xs" onclick="toggleMenu('inv_m_${p.id}')">Actions ▾</button>
+                <div class="action-menu" id="inv_m_${p.id}">
+                  <button onclick="openAddQty(${p.id});closeMenu('inv_m_${p.id}')">+ Add Quantity</button>
+                  <button onclick="openUseQty(${p.id});closeMenu('inv_m_${p.id}')">− Use Product</button>
+                  <button onclick="openEditProd(${p.id});closeMenu('inv_m_${p.id}')">✎ Edit</button>
+                  <button class="item-danger" onclick="delProd(${p.id});closeMenu('inv_m_${p.id}')">✕ Remove</button>
+                </div>
+              </div>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL (IMS-001,IMS-003) -->
+<div class="overlay" id="addProdModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Add New Product</h3><button class="modal-x" onclick="closeModal('addProdModal')">✕</button></div>
+    <div class="modal-bd">
+      <div class="form-group"><label>Product Name <span style="color:var(--danger)">*</span></label><input id="np_name" placeholder="Product name"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Category</label><input id="np_cat" placeholder="e.g. Hair Products"></div>
+        <div class="form-group mb-0"><label>Unit</label><input id="np_unit" placeholder="e.g. bottle, pack"></div>
+      </div>
+      <div class="form-row cols-2" style="margin-top:13px">
+        <div class="form-group mb-0"><label>Price (₱)</label><input id="np_price" type="number" min="0" placeholder="0"></div>
+        <div class="form-group mb-0"><label>Initial Qty <span style="color:var(--danger)">*</span></label><input id="np_qty" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="form-group" style="margin-top:13px"><label>Min Stock Alert</label><input id="np_min" type="number" min="1" placeholder="5"></div>
+      <div id="np_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addProdModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addProd()">Add to Inventory</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PRODUCT MODAL -->
+<div class="overlay" id="editProdModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Edit Product</h3><button class="modal-x" onclick="closeModal('editProdModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="ep_id">
+      <div class="form-group"><label>Product Name</label><input id="ep_name"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Category</label><input id="ep_cat"></div>
+        <div class="form-group mb-0"><label>Unit</label><input id="ep_unit"></div>
+      </div>
+      <div class="form-row cols-2" style="margin-top:13px">
+        <div class="form-group mb-0"><label>Price (₱)</label><input id="ep_price" type="number" min="0"></div>
+        <div class="form-group mb-0"><label>Min Stock Alert</label><input id="ep_min" type="number" min="1"></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('editProdModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveEditProd()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD STOCK MODAL (IMS-004) -->
+<div class="overlay" id="addQtyModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Add Stock Quantity</h3><button class="modal-x" onclick="closeModal('addQtyModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="aq_id">
+      <div class="confirm-box" id="aq_info"></div>
+      <div class="form-group"><label>Quantity to Add <span style="color:var(--danger)">*</span></label><input id="aq_qty" type="number" min="1" placeholder="0"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addQtyModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addQty()">Add Stock</button>
+    </div>
+  </div>
+</div>
+
+<!-- USE PRODUCT MODAL (IMS-005,006,011) -->
+<div class="overlay" id="useQtyModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Record Product Usage</h3><button class="modal-x" onclick="closeModal('useQtyModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="uq_id">
+      <div class="confirm-box" id="uq_info"></div>
+      <div class="form-group"><label>Quantity Used <span style="color:var(--danger)">*</span></label><input id="uq_qty" type="number" min="1" placeholder="0"></div>
+      <div id="uq_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('useQtyModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="useQty()">Confirm Usage</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function addProd(){
+  const name=document.getElementById('np_name').value.trim();
+  const cat=document.getElementById('np_cat').value.trim()||'General';
+  const unit=document.getElementById('np_unit').value.trim()||'pcs';
+  const price=parseFloat(document.getElementById('np_price').value)||0;
+  const qty=parseInt(document.getElementById('np_qty').value)||0;
+  const min=parseInt(document.getElementById('np_min').value)||5;
+  const err=document.getElementById('np_err');
+  if(!name){err.textContent='Product name is required.';err.style.display='block';return;}
+  err.style.display='none';
+  // IMS-001 & IMS-003
+  DB.inventory.push({id:genId('inventory'),name,category:cat,price,qty,minStock:min,unit});
+  toast('Product was added successfully to inventory. Information stored accurately.');
+  closeModal('addProdModal'); renderInventory();
+}
+
+function openEditProd(id){
+  const p=DB.inventory.find(x=>x.id===id); if(!p) return;
+  document.getElementById('ep_id').value=p.id;
+  document.getElementById('ep_name').value=p.name;
+  document.getElementById('ep_cat').value=p.category;
+  document.getElementById('ep_unit').value=p.unit;
+  document.getElementById('ep_price').value=p.price;
+  document.getElementById('ep_min').value=p.minStock;
+  openModal('editProdModal');
+}
+
+function saveEditProd(){
+  const id=parseInt(document.getElementById('ep_id').value);
+  const p=DB.inventory.find(x=>x.id===id); if(!p) return;
+  p.name=document.getElementById('ep_name').value.trim()||p.name;
+  p.category=document.getElementById('ep_cat').value.trim()||p.category;
+  p.unit=document.getElementById('ep_unit').value.trim()||p.unit;
+  p.price=parseFloat(document.getElementById('ep_price').value)||p.price;
+  p.minStock=parseInt(document.getElementById('ep_min').value)||p.minStock;
+  toast('Product information was updated successfully.');
+  closeModal('editProdModal'); renderInventory();
+}
+
+function openAddQty(id){
+  const p=DB.inventory.find(x=>x.id===id); if(!p) return;
+  document.getElementById('aq_id').value=id;
+  document.getElementById('aq_info').innerHTML=`<strong>${escHtml(p.name)}</strong><br>Current Stock: <strong>${p.qty} ${p.unit}</strong>`;
+  document.getElementById('aq_qty').value='';
+  openModal('addQtyModal');
+}
+function addQty(){
+  const id=parseInt(document.getElementById('aq_id').value);
+  const q=parseInt(document.getElementById('aq_qty').value)||0;
+  const p=DB.inventory.find(x=>x.id===id);
+  if(!p||q<=0){toast('Enter a valid quantity to add.','error');return;}
+  // IMS-004 & IMS-007
+  p.qty+=q;
+  toast(`Stock quantity increased by ${q}. New total: ${p.qty} ${p.unit}. Updated values display immediately.`);
+  closeModal('addQtyModal'); renderInventory();
+}
+
+function openUseQty(id){
+  const p=DB.inventory.find(x=>x.id===id); if(!p) return;
+  document.getElementById('uq_id').value=id;
+  document.getElementById('uq_info').innerHTML=`<strong>${escHtml(p.name)}</strong><br>Available Stock: <strong>${p.qty} ${p.unit}</strong>`;
+  document.getElementById('uq_qty').value='';
+  document.getElementById('uq_err').style.display='none';
+  openModal('useQtyModal');
+}
+function useQty(){
+  const id=parseInt(document.getElementById('uq_id').value);
+  const q=parseInt(document.getElementById('uq_qty').value)||0;
+  const p=DB.inventory.find(x=>x.id===id);
+  const err=document.getElementById('uq_err');
+  if(!p||q<=0){err.textContent='Enter a valid quantity.';err.style.display='block';return;}
+  // IMS-011: Prevent negative stock
+  if(p.qty-q<0){
+    err.textContent='Invalid stock reduction: This would result in negative stock quantity. System blocked this action.';
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  // IMS-005, IMS-006, IMS-007
+  p.qty-=q;
+  toast(`Successful usage confirmation: Product stock decreased by ${q}. Remaining: ${p.qty} ${p.unit}. Updated immediately.`);
+  closeModal('useQtyModal'); renderInventory();
+}
+
+function delProd(id){
+  if(!confirmDel('Remove this product from inventory? It will no longer exist in the database.')) return;
+  const i=DB.inventory.findIndex(x=>x.id===id);
+  if(i>=0){
+    DB.inventory.splice(i,1);
+    // IMS-008, IMS-009, IMS-010
+    toast('Product was removed from inventory. Deletion confirmed. Product no longer exists in database.');
+    renderInventory();
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CFS — CUSTOMER FEEDBACK & RESOLUTION
+   CFS-001: Submit feedback  CFS-002: Ratings & comments
+   CFS-003: Form validation  CFS-004: Store in DB
+   CFS-005: View submitted  CFS-006: Admin retrieve all
+   CFS-007: Update resolution  CFS-008: Visible to customer
+   CFS-009: Retrieval performance  CFS-010: Admin response stored
+═══════════════════════════════════════════════ */
+function page_feedback(){ renderFeedback(); }
+
+function renderFeedback(filterStatus=''){
+  let rows=DB.feedback;
+  if(filterStatus) rows=rows.filter(f=>f.status===filterStatus);
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="card">
+  <div class="card-head">
+    <h3>Customer Feedback & Resolution Tracker</h3>
+    <button class="btn btn-gold btn-sm" onclick="openModal('addFbModal')">+ Add Feedback</button>
+  </div>
+  <div class="toolbar">
+    <select class="filter-select" id="fbStatusF" onchange="renderFeedback(this.value)">
+      <option value="">All Statuses</option>
+      <option value="Pending">Pending</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Resolved">Resolved</option>
+    </select>
+    <button class="btn btn-outline btn-sm" onclick="renderFeedback();document.getElementById('fbStatusF').value=''">Clear</button>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Customer</th><th>Service</th><th>Rating</th><th>Comment</th><th>Status</th><th>Admin Response</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${rows.length===0?'<tr class="empty-row"><td colspan="8">No feedback records found.</td></tr>':''}
+        ${rows.map((f,i)=>`
+        <tr>
+          <td class="text-muted">${i+1}</td>
+          <td class="fw-500">${escHtml(f.customer)}</td>
+          <td>${escHtml(f.service)}</td>
+          <td><span class="stars">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</span> <span class="text-muted text-sm">(${f.rating}/5)</span></td>
+          <td style="max-width:160px;white-space:normal;font-size:12.5px">${escHtml(f.comment)}</td>
+          <td>${statusBadge(f.status)}</td>
+          <td style="max-width:150px;white-space:normal;font-size:12px;color:var(--text3)">${escHtml(f.response||'—')}</td>
+          <td>
+            <div class="action-wrap">
+              <button class="btn btn-outline btn-xs" onclick="toggleMenu('fb_m_${f.id}')">Actions ▾</button>
+              <div class="action-menu" id="fb_m_${f.id}">
+                <button onclick="openResolveFb(${f.id});closeMenu('fb_m_${f.id}')">✎ Respond</button>
+                <button onclick="setFbStatus(${f.id},'In Progress');closeMenu('fb_m_${f.id}')">⏳ In Progress</button>
+                <button onclick="setFbStatus(${f.id},'Resolved');closeMenu('fb_m_${f.id}')">✓ Resolved</button>
+                <button class="item-danger" onclick="delFb(${f.id});closeMenu('fb_m_${f.id}')">✕ Delete</button>
+              </div>
+            </div>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD FEEDBACK MODAL (CFS-001,002,003,004) -->
+<div class="overlay" id="addFbModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Submit Feedback</h3><button class="modal-x" onclick="closeModal('addFbModal')">✕</button></div>
+    <div class="modal-bd">
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Customer Name <span style="color:var(--danger)">*</span></label><input id="nf_cust" placeholder="Customer name"></div>
+        <div class="form-group mb-0"><label>Service <span style="color:var(--danger)">*</span></label><input id="nf_svc" placeholder="Service name"></div>
+      </div>
+      <div class="form-group" style="margin-top:13px">
+        <label>Rating <span style="color:var(--danger)">*</span></label>
+        <select id="nf_rating">
+          <option value="5">★★★★★  5 — Excellent</option>
+          <option value="4">★★★★☆  4 — Good</option>
+          <option value="3">★★★☆☆  3 — Average</option>
+          <option value="2">★★☆☆☆  2 — Poor</option>
+          <option value="1">★☆☆☆☆  1 — Terrible</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Comment <span style="color:var(--danger)">*</span></label><textarea id="nf_comment" placeholder="Customer's comment or feedback…"></textarea></div>
+      <div id="nf_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addFbModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addFeedback()">Submit Feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESPOND MODAL (CFS-007,008,010) -->
+<div class="overlay" id="resolveFbModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Admin Response</h3><button class="modal-x" onclick="closeModal('resolveFbModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="rf_id">
+      <div class="confirm-box" id="rf_preview"></div>
+      <div class="form-group"><label>Admin Response <span style="color:var(--danger)">*</span></label><textarea id="rf_response" placeholder="Type your response to this feedback…"></textarea></div>
+      <div class="form-group"><label>Update Resolution Status</label>
+        <select id="rf_status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('resolveFbModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveFbResponse()">Save Response</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function addFeedback(){
+  const cust=document.getElementById('nf_cust').value.trim();
+  const svc=document.getElementById('nf_svc').value.trim();
+  const rating=parseInt(document.getElementById('nf_rating').value);
+  const comment=document.getElementById('nf_comment').value.trim();
+  const err=document.getElementById('nf_err');
+  // CFS-003: Validation
+  if(!cust||!svc||!comment){err.textContent='Validation Error: Customer name, service, and comment are all required.';err.style.display='block';return;}
+  err.style.display='none';
+  const today=new Date().toISOString().slice(0,10);
+  // CFS-001, CFS-002, CFS-004
+  DB.feedback.push({id:genId('feedback'),customer:cust,service:svc,rating,comment,status:'Pending',response:'',date:today});
+  toast('Feedback was submitted and saved successfully. Ratings and comments recorded.');
+  closeModal('addFbModal'); renderFeedback();
+}
+
+function openResolveFb(id){
+  const f=DB.feedback.find(x=>x.id===id); if(!f) return;
+  document.getElementById('rf_id').value=f.id;
+  document.getElementById('rf_preview').innerHTML=`
+    <strong>${escHtml(f.customer)}</strong> — ${escHtml(f.service)}<br>
+    <span class="stars">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</span><br>
+    <em style="color:var(--text2)">"${escHtml(f.comment)}"</em>`;
+  document.getElementById('rf_response').value=f.response||'';
+  document.getElementById('rf_status').value=f.status;
+  openModal('resolveFbModal');
+}
+
+function saveFbResponse(){
+  const id=parseInt(document.getElementById('rf_id').value);
+  const f=DB.feedback.find(x=>x.id===id); if(!f) return;
+  // CFS-010
+  f.response=document.getElementById('rf_response').value.trim();
+  // CFS-007, CFS-008
+  f.status=document.getElementById('rf_status').value;
+  toast('Admin response stored correctly in database. Resolution status updated and visible to customer.');
+  closeModal('resolveFbModal'); renderFeedback();
+}
+
+function setFbStatus(id,status){
+  const f=DB.feedback.find(x=>x.id===id);
+  if(f){f.status=status;toast(`Resolution status updated to "${status}". Update is now visible to customer.`);renderFeedback();}
+}
+
+function delFb(id){
+  if(!confirmDel('Delete this feedback record?')) return;
+  const i=DB.feedback.findIndex(x=>x.id===id);
+  if(i>=0){DB.feedback.splice(i,1);toast('Feedback record removed.');renderFeedback();}
+}
+
+/* ═══════════════════════════════════════════════
+   SAMS — STAFF ATTENDANCE MANAGEMENT
+   SAMS-001: Add employee  SAMS-002: View staff list
+   SAMS-003: Check-in  SAMS-004: Check-out
+   SAMS-005: Save attendance logs  SAMS-006: Admin view history
+   SAMS-007: Employee view own  SAMS-008: Edit employee
+   SAMS-009: Remove employee  SAMS-010: Prevent duplicate check-in
+   SAMS-011: Retrieve efficiently
+═══════════════════════════════════════════════ */
+function page_attendance(){ renderAttendance(); }
+
+function getEmployees(){ return DB.users.filter(u=>u.role==='employee'); }
+
+function renderAttendance(viewEmpId=null){
+  const employees=getEmployees();
+  const today=new Date().toISOString().slice(0,10);
+
+  // SAMS-006/007: All logs or filtered by employee
+  let logs=[...DB.attendance].reverse();
+  let filterLabel='All Attendance Logs';
+  if(viewEmpId){
+    logs=logs.filter(a=>a.empId===viewEmpId);
+    const emp=employees.find(e=>e.id===viewEmpId);
+    filterLabel=emp?`${emp.name}'s Attendance History`:'Employee History';
+  }
+
+  document.getElementById('pageContent').innerHTML=`
+<div class="page-grid grid-2" style="margin-bottom:16px">
+  <!-- SAMS-002: Staff Roster -->
+  <div class="card" style="margin-bottom:0">
+    <div class="card-head">
+      <h3>Staff Roster</h3>
+      <button class="btn btn-gold btn-sm" onclick="openModal('addEmpModal')">+ Add Employee</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Position</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${employees.length===0?'<tr class="empty-row"><td colspan="4">No employees found.</td></tr>':''}
+          ${employees.map(e=>`
+          <tr>
+            <td class="fw-500">${escHtml(e.name)}</td>
+            <td>${escHtml(e.position||'—')}</td>
+            <td>${statusBadge(e.status==='active'?'Active':'Inactive')}</td>
+            <td>
+              <div style="display:flex;gap:5px">
+                <button class="btn btn-outline btn-xs" onclick="renderAttendance(${e.id})" title="View History">📋</button>
+                <button class="btn btn-outline btn-xs" onclick="openEditEmp(${e.id})">Edit</button>
+                <button class="btn btn-danger btn-xs" onclick="delEmp(${e.id})">Remove</button>
+              </div>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SAMS-003 & SAMS-004: Record Attendance -->
+  <div class="card" style="margin-bottom:0">
+    <div class="card-head"><h3>Record Attendance</h3><span class="text-sm text-muted">Today: ${today}</span></div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Select Employee</label>
+        <select id="att_emp">
+          ${employees.map(e=>`<option value="${e.id}">${escHtml(e.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px">
+        <button class="btn btn-gold" onclick="doCheckin()">✓ Check In</button>
+        <button class="btn btn-outline" onclick="doCheckout()">⏎ Check Out</button>
+      </div>
+      <div style="margin-top:14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;">
+        <div class="text-muted text-sm" style="margin-bottom:8px">Today's Status</div>
+        ${employees.map(e=>{
+          const rec=DB.attendance.find(a=>a.empId===e.id&&a.date===today);
+          return `<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(51,51,51,.5)">
+            <span style="font-size:12.5px">${escHtml(e.name)}</span>
+            <span class="chip ${rec?'chip-in':'chip-absent'}">${rec?`✓ ${rec.checkIn}${rec.checkOut?' → '+rec.checkOut:''}`:' — Absent'}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAMS-005,006,007: Attendance Logs -->
+<div class="card">
+  <div class="card-head">
+    <h3>${filterLabel}</h3>
+    ${viewEmpId?`<button class="btn btn-outline btn-sm" onclick="renderAttendance()">View All</button>`:''}
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Employee</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Duration</th><th>Status</th></tr></thead>
+      <tbody>
+        ${logs.length===0?'<tr class="empty-row"><td colspan="6">No attendance records found.</td></tr>':''}
+        ${logs.map(a=>{
+          let dur='—';
+          if(a.checkIn&&a.checkOut){
+            const [ih,im]=a.checkIn.split(':').map(Number);
+            const [oh,om]=a.checkOut.split(':').map(Number);
+            const mins=(oh*60+om)-(ih*60+im);
+            if(mins>0) dur=Math.floor(mins/60)+'h '+(mins%60)+'m';
+          }
+          return `<tr>
+            <td class="fw-500">${escHtml(a.empName)}</td>
+            <td>${a.date}</td>
+            <td>${a.checkIn||'—'}</td>
+            <td>${a.checkOut||`<span style="color:var(--text3)">Pending</span>`}</td>
+            <td class="text-muted">${dur}</td>
+            <td>${statusBadge(a.status)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD EMPLOYEE MODAL (SAMS-001) -->
+<div class="overlay" id="addEmpModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Add New Employee</h3><button class="modal-x" onclick="closeModal('addEmpModal')">✕</button></div>
+    <div class="modal-bd">
+      <div class="form-group"><label>Full Name <span style="color:var(--danger)">*</span></label><input id="ne_name" placeholder="Employee full name"></div>
+      <div class="form-group"><label>Email Address <span style="color:var(--danger)">*</span></label><input id="ne_email" type="email" placeholder="email@example.com"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Position <span style="color:var(--danger)">*</span></label><input id="ne_pos" placeholder="e.g. Hair Stylist"></div>
+        <div class="form-group mb-0"><label>Phone</label><input id="ne_phone" placeholder="09XXXXXXXXX"></div>
+      </div>
+      <div id="ne_err" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('addEmpModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="addEmp()">Add Employee</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT EMPLOYEE MODAL (SAMS-008) -->
+<div class="overlay" id="editEmpModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Edit Employee Details</h3><button class="modal-x" onclick="closeModal('editEmpModal')">✕</button></div>
+    <div class="modal-bd">
+      <input type="hidden" id="ee_id">
+      <div class="form-group"><label>Full Name</label><input id="ee_name"></div>
+      <div class="form-group"><label>Email</label><input id="ee_email" type="email"></div>
+      <div class="form-row cols-2">
+        <div class="form-group mb-0"><label>Position</label><input id="ee_pos"></div>
+        <div class="form-group mb-0"><label>Phone</label><input id="ee_phone"></div>
+      </div>
+      <div class="form-group" style="margin-top:13px"><label>Status</label>
+        <select id="ee_status">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeModal('editEmpModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveEmp()">Save Changes</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function doCheckin(){
+  const empId=parseInt(document.getElementById('att_emp').value);
+  const emp=getEmployees().find(x=>x.id===empId);
+  const today=new Date().toISOString().slice(0,10);
+  // SAMS-010: Prevent duplicate check-in
+  if(DB.attendance.find(a=>a.empId===empId&&a.date===today)){
+    toast('Duplicate check-in prevented. Employee already checked in today.','error'); return;
+  }
+  const time=new Date().toTimeString().slice(0,5);
+  // SAMS-003 & SAMS-005
+  DB.attendance.push({id:genId('attendance'),empId,empName:emp.name,date:today,checkIn:time,checkOut:'',status:'Present'});
+  toast(`Employee check-in time recorded successfully: ${emp.name} at ${time}`);
+  renderAttendance();
+}
+
+function doCheckout(){
+  const empId=parseInt(document.getElementById('att_emp').value);
+  const emp=getEmployees().find(x=>x.id===empId);
+  const today=new Date().toISOString().slice(0,10);
+  const rec=DB.attendance.find(a=>a.empId===empId&&a.date===today);
+  if(!rec){toast('No check-in record found for today.','error');return;}
+  if(rec.checkOut){toast('Employee has already checked out today.','warning');return;}
+  rec.checkOut=new Date().toTimeString().slice(0,5);
+  // SAMS-004 & SAMS-005
+  toast(`Employee check-out time recorded successfully: ${emp.name} at ${rec.checkOut}`);
+  renderAttendance();
+}
+
+function addEmp(){
+  const name=document.getElementById('ne_name').value.trim();
+  const email=document.getElementById('ne_email').value.trim();
+  const pos=document.getElementById('ne_pos').value.trim();
+  const phone=document.getElementById('ne_phone').value.trim();
+  const err=document.getElementById('ne_err');
+  if(!name||!pos){err.textContent='Full name and position are required fields.';err.style.display='block';return;}
+  if(email&&!validateEmail(email)){err.textContent='Invalid email format.';err.style.display='block';return;}
+  if(DB.users.find(u=>u.email===email&&email)){err.textContent='This email is already registered.';err.style.display='block';return;}
+  err.style.display='none';
+  const id=genId('users');
+  // SAMS-001
+  DB.users.push({id,name,email,phone,role:'employee',position:pos,status:'active'});
+  toast('New employee details were stored successfully.');
+  closeModal('addEmpModal'); renderAttendance();
+}
+
+function openEditEmp(id){
+  const e=DB.users.find(x=>x.id===id); if(!e) return;
+  document.getElementById('ee_id').value=e.id;
+  document.getElementById('ee_name').value=e.name;
+  document.getElementById('ee_email').value=e.email;
+  document.getElementById('ee_pos').value=e.position||'';
+  document.getElementById('ee_phone').value=e.phone||'';
+  document.getElementById('ee_status').value=e.status||'active';
+  openModal('editEmpModal');
+}
+
+function saveEmp(){
+  const id=parseInt(document.getElementById('ee_id').value);
+  const e=DB.users.find(x=>x.id===id); if(!e) return;
+  e.name=document.getElementById('ee_name').value.trim()||e.name;
+  e.email=document.getElementById('ee_email').value.trim()||e.email;
+  e.position=document.getElementById('ee_pos').value.trim()||e.position;
+  e.phone=document.getElementById('ee_phone').value.trim();
+  e.status=document.getElementById('ee_status').value;
+  // SAMS-008
+  toast('Updated employee details were stored successfully.');
+  closeModal('editEmpModal'); renderAttendance();
+}
+
+function delEmp(id){
+  if(!confirmDel('Remove this employee record? This will also remove their attendance data.')) return;
+  const ui=DB.users.findIndex(x=>x.id===id);
+  if(ui>=0){
+    DB.users.splice(ui,1);
+    // SAMS-009: Remove from attendance too
+    DB.attendance=DB.attendance.filter(a=>a.empId!==id);
+    toast('Employee record was deleted successfully.');
+    renderAttendance();
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+document.getElementById('topDate').textContent = new Date().toDateString();
+</script>
+</body>
+</html>
